@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: dev-python-monesh
+  name: cicd-monesh
   annotations:
     seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: dev-python-monesh
+      app: cicd-monesh
   template:
     metadata:
       labels:
-        app: dev-python-monesh
+        app: cicd-monesh
     spec:
     #  nodeSelector:
     #    "apitype": model
       containers:
-      - name: dev-python-monesh
+      - name: cicd-monesh
         image: skillitacr20261109.azurecr.io/dev_python-qr:latest
         imagePullPolicy: Always
         securityContext:
@@ -42,10 +42,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: dev-python-monesh
+  name: cicd-monesh
 spec:
   type: ClusterIP
   ports:
   - port: 5000
   selector:
-    app: dev-python-monesh
+    app: cicd-monesh
